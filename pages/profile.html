@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil - Nexus Social Forum</title>
+    <link rel="stylesheet" href="../css/dark-theme.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="mobile-header">
+        <button class="mobile-menu-btn" onclick="history.back()"><i class="fas fa-arrow-left"></i></button>
+        <h1 class="mobile-logo">Profil</h1>
+        <button class="mobile-search-btn"><i class="fas fa-ellipsis-h"></i></button>
+    </div>
+
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="../index.html" class="logo"><i class="fas fa-infinity"></i><span>NEXUS</span></a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="feed.html"><i class="fas fa-home"></i><span>Ana Sayfa</span></a></li>
+            <li><a href="explore.html"><i class="fas fa-compass"></i><span>Keşfet</span></a></li>
+            <li><a href="notifications.html"><i class="fas fa-bell"></i><span>Bildirimler</span></a></li>
+            <li class="active"><a href="profile.html"><i class="fas fa-user"></i><span>Profil</span></a></li>
+            <li><a href="settings.html"><i class="fas fa-cog"></i><span>Ayarlar</span></a></li>
+        </ul>
+        <button class="create-post-btn btn-gradient" onclick="window.location.href='feed.html'"><i class="fas fa-plus-circle"></i><span>Gönderi Oluştur</span></button>
+    </nav>
+
+    <main class="main-content">
+        <div class="profile-cover">
+            <img src="https://picsum.photos/800/200?random=cover" alt="Cover" class="cover-image">
+            <button class="edit-cover-btn"><i class="fas fa-camera"></i> Kapak</button>
+        </div>
+
+        <div class="profile-header">
+            <div class="profile-avatar-container">
+                <img src="https://ui-avatars.com/api/?name=John+Doe&background=6366f1&color=fff&size=120" alt="Avatar" class="profile-avatar" id="profileAvatar">
+                <button class="edit-avatar-btn"><i class="fas fa-camera"></i></button>
+            </div>
+            
+            <div class="profile-actions">
+                <button class="btn-outline btn-sm" onclick="window.location.href='settings.html'"><i class="fas fa-edit"></i> Profili Düzenle</button>
+                <button class="btn-outline btn-sm"><i class="fas fa-share"></i> Paylaş</button>
+            </div>
+
+            <div class="profile-info">
+                <div class="profile-name-row">
+                    <h1 class="profile-name" id="profileName">John Doe</h1>
+                    <i class="fas fa-check-circle verified-badge profile-verified" id="profileVerified"></i>
+                </div>
+                <p class="profile-handle" id="profileHandle">@johndoe</p>
+                <p class="profile-bio" id="profileBio">Full-Stack Developer | Tech Enthusiast | Open Source Contributor<br>Building the future, one line at a time 🚀</p>
+                
+                <div class="profile-meta">
+                    <span class="meta-item"><i class="fas fa-map-marker-alt"></i> İstanbul, Türkiye</span>
+                    <span class="meta-item"><i class="fas fa-link"></i> <a href="#" target="_blank">johndoe.dev</a></span>
+                    <span class="meta-item"><i class="fas fa-calendar-alt"></i> Ocak 2024'te katıldı</span>
+                </div>
+
+                <div class="profile-stats">
+                    <a href="#" class="stat-link"><span class="stat-value">248</span><span class="stat-label">Takip Edilen</span></a>
+                    <a href="#" class="stat-link"><span class="stat-value" id="followersCount">1.2K</span><span class="stat-label">Takipçi</span></a>
+                    <a href="#" class="stat-link"><span class="stat-value" id="postsCount">3</span><span class="stat-label">Gönderi</span></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="profile-tabs">
+            <button class="profile-tab active">Gönderiler</button>
+            <button class="profile-tab">Yanıtlar</button>
+            <button class="profile-tab">Medya</button>
+            <button class="profile-tab">Beğeniler</button>
+        </div>
+
+        <div class="profile-posts" id="profilePosts">
+            <article class="post-card glass-card">
+                <div class="post-header">
+                    <img src="https://ui-avatars.com/api/?name=John+Doe&background=6366f1&color=fff&size=48" alt="Avatar" class="post-avatar">
+                    <div class="post-user-info">
+                        <div class="user-name-row"><span class="post-username">John Doe</span><i class="fas fa-check-circle verified-badge"></i></div>
+                        <span class="post-time">@johndoe · 3 saat önce</span>
+                    </div>
+                    <button class="post-options-btn" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='block'?'none':'block'"><i class="fas fa-ellipsis-h"></i></button>
+                    <div class="post-menu" style="display:none"><button onclick="this.closest('.post-card').remove()" class="danger"><i class="fas fa-trash"></i> Sil</button></div>
+                </div>
+                <div class="post-content"><p>Yeni bir open-source proje üzerinde çalışıyorum. Çok yakında paylaşacağım! #opensource #github</p></div>
+                <div class="post-images"><img src="https://picsum.photos/600/400?random=profile1" alt="Post" class="post-image" onclick="document.getElementById('imgModal').style.display='block';document.getElementById('modalImg').src=this.src"></div>
+                <div class="post-stats"><span class="stat-item"><i class="fas fa-heart text-danger"></i> 45 beğeni</span><span class="stat-item"><i class="fas fa-comment"></i> 12 yorum</span></div>
+                <div class="post-actions">
+                    <button class="post-action-btn" onclick="toggleLike(this)"><i class="far fa-heart"></i><span>Beğen</span></button>
+                    <button class="post-action-btn"><i class="far fa-comment"></i><span>Yorum</span></button>
+                    <button class="post-action-btn"><i class="far fa-bookmark"></i><span>Kaydet</span></button>
+                    <button class="post-action-btn"><i class="fas fa-share"></i><span>Paylaş</span></button>
+                </div>
+            </article>
+
+            <article class="post-card glass-card">
+                <div class="post-header">
+                    <img src="https://ui-avatars.com/api/?name=John+Doe&background=6366f1&color=fff&size=48" alt="Avatar" class="post-avatar">
+                    <div class="post-user-info">
+                        <div class="user-name-row"><span class="post-username">John Doe</span><i class="fas fa-check-circle verified-badge"></i></div>
+                        <span class="post-time">@johndoe · 1 gün önce</span>
+                    </div>
+                </div>
+                <div class="post-content"><p>Bugün harika bir meetup'ta konuşmacıydım! 🎤 #tech #meetup</p></div>
+                <div class="post-stats"><span class="stat-item"><i class="fas fa-heart text-danger"></i> 89 beğeni</span><span class="stat-item"><i class="fas fa-comment"></i> 23 yorum</span></div>
+                <div class="post-actions">
+                    <button class="post-action-btn liked" onclick="toggleLike(this)"><i class="fas fa-heart"></i><span>Beğen</span></button>
+                    <button class="post-action-btn"><i class="far fa-comment"></i><span>Yorum</span></button>
+                    <button class="post-action-btn"><i class="far fa-bookmark"></i><span>Kaydet</span></button>
+                    <button class="post-action-btn"><i class="fas fa-share"></i><span>Paylaş</span></button>
+                </div>
+            </article>
+
+            <article class="post-card glass-card">
+                <div class="post-header">
+                    <img src="https://ui-avatars.com/api/?name=John+Doe&background=6366f1&color=fff&size=48" alt="Avatar" class="post-avatar">
+                    <div class="post-user-info">
+                        <div class="user-name-row"><span class="post-username">John Doe</span><i class="fas fa-check-circle verified-badge"></i></div>
+                        <span class="post-time">@johndoe · 3 gün önce</span>
+                    </div>
+                </div>
+                <div class="post-content"><p>Kod yazarken kahve olmazsa olmaz ☕ #developer #coffee</p></div>
+                <div class="post-stats"><span class="stat-item"><i class="fas fa-heart text-danger"></i> 156 beğeni</span><span class="stat-item"><i class="fas fa-comment"></i> 34 yorum</span></div>
+                <div class="post-actions">
+                    <button class="post-action-btn" onclick="toggleLike(this)"><i class="far fa-heart"></i><span>Beğen</span></button>
+                    <button class="post-action-btn"><i class="far fa-comment"></i><span>Yorum</span></button>
+                    <button class="post-action-btn"><i class="far fa-bookmark"></i><span>Kaydet</span></button>
+                    <button class="post-action-btn"><i class="fas fa-share"></i><span>Paylaş</span></button>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <aside class="right-sidebar">
+        <div class="card glass-card">
+            <h3 class="card-title">Öne Çıkanlar</h3>
+            <div class="highlight-item"><div class="highlight-icon">🏆</div><div><strong>Top Contributor</strong><p>Bu ay en çok etkileşim alan 5. kullanıcı</p></div></div>
+            <div class="highlight-item"><div class="highlight-icon">⭐</div><div><strong>Rising Star</strong><p>Hızlı yükselen içerik üreticisi</p></div></div>
+        </div>
+        <div class="card glass-card">
+            <h3 class="card-title">Takip Ettiğin Kişiler</h3>
+            <div class="suggestion-item"><img src="https://ui-avatars.com/api/?name=Sarah&background=8b5cf6&color=fff&size=40" alt="Avatar" class="suggestion-avatar"><div class="suggestion-info"><span class="suggestion-name">Sarah Wilson</span><span class="suggestion-handle">@sarahwilson</span></div></div>
+            <div class="suggestion-item"><img src="https://ui-avatars.com/api/?name=Alex&background=ef4444&color=fff&size=40" alt="Avatar" class="suggestion-avatar"><div class="suggestion-info"><span class="suggestion-name">Alex Turner</span><span class="suggestion-handle">@alexturner</span></div></div>
+        </div>
+    </aside>
+
+    <div class="modal" id="imgModal">
+        <span class="modal-close" onclick="document.getElementById('imgModal').style.display='none'">&times;</span>
+        <img class="modal-content" id="modalImg">
+    </div>
+
+    <script>
+        const user = JSON.parse(localStorage.getItem('currentUser'));
+        if (user) {
+            document.getElementById('profileName').textContent = user.fullName || user.username;
+            document.getElementById('profileHandle').textContent = '@' + (user.username || 'kullanici');
+            document.getElementById('profileBio').textContent = user.bio || 'Henüz biyografi eklenmemiş.';
+            document.getElementById('profileAvatar').src = user.avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(user.fullName || user.username)}&background=6366f1&color=fff&size=120`;
+            if (!user.isVerified) document.getElementById('profileVerified').style.display = 'none';
+        }
+
+        function toggleLike(btn) {
+            const icon = btn.querySelector('i');
+            if (icon.classList.contains('fas')) {
+                icon.classList.replace('fas', 'far');
+                btn.classList.remove('liked');
+            } else {
+                icon.classList.replace('far', 'fas');
+                btn.classList.add('liked');
+                icon.style.animation = 'none';
+                icon.offsetHeight;
+                icon.style.animation = 'heartBeat 0.4s ease';
+            }
+        }
+
+        document.querySelectorAll('.profile-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.profile-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        window.onclick = function(e) { if (e.target === document.getElementById('imgModal')) document.getElementById('imgModal').style.display = 'none'; };
+        document.addEventListener('keydown', function(e) { if (e.key === 'Escape') document.getElementById('imgModal').style.display = 'none'; });
+    </script>
+</body>
+</html>

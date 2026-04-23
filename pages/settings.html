@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayarlar - Nexus Social Forum</title>
+    <link rel="stylesheet" href="../css/dark-theme.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .settings-container { max-width: 800px; margin: 0 auto; padding: 20px; }
+        .settings-header { margin-bottom: 24px; }
+        .settings-header h1 { font-size: 28px; }
+        .settings-nav { display: flex; gap: 0; background: var(--bg-secondary); border-radius: var(--radius-md); padding: 4px; margin-bottom: 24px; overflow-x: auto; }
+        .settings-nav button { flex: 1; background: transparent; border: none; color: var(--text-secondary); padding: 12px 16px; cursor: pointer; border-radius: var(--radius-sm); transition: var(--transition); font-size: 14px; white-space: nowrap; }
+        .settings-nav button.active { background: var(--bg-tertiary); color: var(--text-primary); font-weight: 600; }
+        .settings-section { display: none; }
+        .settings-section.active { display: block; }
+        .settings-card { background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: var(--radius-lg); padding: 24px; margin-bottom: 16px; }
+        .settings-card h3 { font-size: 18px; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; margin-bottom: 8px; color: var(--text-secondary); font-size: 14px; }
+        .form-group input, .form-group textarea { width: 100%; background: var(--bg-input); border: 1px solid var(--border-primary); color: var(--text-primary); padding: 12px; border-radius: var(--radius-sm); font-size: 14px; font-family: inherit; transition: var(--transition); }
+        .form-group input:focus, .form-group textarea:focus { border-color: var(--primary); }
+        .form-group textarea { resize: vertical; min-height: 100px; }
+        .save-btn { margin-top: 16px; }
+        .danger-zone { border: 1px solid rgba(239,68,68,0.3); }
+        .danger-zone h3 { color: #ef4444; }
+        .verification-status { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: var(--radius-full); font-size: 14px; font-weight: 500; margin-bottom: 16px; }
+        .verification-status.approved { background: var(--success-bg); color: #22c55e; }
+        .verification-status.pending { background: var(--warning-bg); color: #f59e0b; }
+        .verification-status.rejected { background: var(--danger-bg); color: #ef4444; }
+        .verification-status.none { background: rgba(113,113,122,0.1); color: #71717a; }
+        .rejection-feedback { background: var(--danger-bg); border: 1px solid rgba(239,68,68,0.2); border-radius: var(--radius-md); padding: 16px; margin-top: 12px; }
+        .rejection-feedback h4 { color: #ef4444; margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <div class="mobile-header">
+        <button class="mobile-menu-btn" onclick="window.location.href='feed.html'"><i class="fas fa-arrow-left"></i></button>
+        <h1 class="mobile-logo">Ayarlar</h1>
+        <div></div>
+    </div>
+
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header"><a href="../index.html" class="logo"><i class="fas fa-infinity"></i><span>NEXUS</span></a></div>
+        <ul class="nav-links">
+            <li><a href="feed.html"><i class="fas fa-home"></i><span>Ana Sayfa</span></a></li>
+            <li><a href="explore.html"><i class="fas fa-compass"></i><span>Keşfet</span></a></li>
+            <li><a href="notifications.html"><i class="fas fa-bell"></i><span>Bildirimler</span></a></li>
+            <li><a href="profile.html"><i class="fas fa-user"></i><span>Profil</span></a></li>
+            <li class="active"><a href="settings.html"><i class="fas fa-cog"></i><span>Ayarlar</span></a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <div class="settings-container">
+            <div class="settings-header"><h1>Ayarlar</h1><p style="color:var(--text-secondary)">Hesap ayarlarınızı yönetin</p></div>
+
+            <div class="settings-nav">
+                <button class="active" onclick="showSection('profile', this)"><i class="fas fa-user"></i> Profil</button>
+                <button onclick="showSection('account', this)"><i class="fas fa-shield-alt"></i> Hesap</button>
+                <button onclick="showSection('verification', this)"><i class="fas fa-check-circle"></i> Onay Başvurusu</button>
+                <button onclick="showSection('danger', this)"><i class="fas fa-exclamation-triangle"></i> Tehlike Bölgesi</button>
+            </div>
+
+            <!-- Profil Ayarları -->
+            <div id="profileSection" class="settings-section active">
+                <div class="settings-card">
+                    <h3><i class="fas fa-user-edit"></i> Profil Bilgileri</h3>
+                    <div class="form-group"><label>Ad Soyad</label><input type="text" id="fullNameInput" placeholder="Adınız ve soyadınız"></div>
+                    <div class="form-group"><label>Kullanıcı Adı</label><input type="text" id="usernameInput" placeholder="Kullanıcı adınız"></div>
+                    <div class="form-group"><label>Biyografi</label><textarea id="bioInput" placeholder="Kendinizden bahsedin..." maxlength="160"></textarea></div>
+                    <div class="form-group"><label>Konum</label><input type="text" id="locationInput" placeholder="Konumunuz"></div>
+                    <div class="form-group"><label>Website</label><input type="url" id="websiteInput" placeholder="https://"></div>
+                    <button class="btn-gradient save-btn" onclick="saveProfile()"><i class="fas fa-save"></i> Kaydet</button>
+                </div>
+            </div>
+
+            <!-- Hesap Ayarları -->
+            <div id="accountSection" class="settings-section">
+                <div class="settings-card">
+                    <h3><i class="fas fa-envelope"></i> E-posta</h3>
+                    <div class="form-group"><label>Mevcut E-posta</label><input type="email" id="emailInput" readonly></div>
+                    <button class="btn-gradient save-btn" onclick="alert('Demo: E-posta güncelleme')"><i class="fas fa-save"></i> Güncelle</button>
+                </div>
+                <div class="settings-card">
+                    <h3><i class="fas fa-lock"></i> Şifre Değiştir</h3>
+                    <div class="form-group"><label>Mevcut Şifre</label><input type="password" placeholder="Mevcut şifre"></div>
+                    <div class="form-group"><label>Yeni Şifre</label><input type="password" placeholder="Yeni şifre"></div>
+                    <button class="btn-gradient save-btn" onclick="alert('Demo: Şifre güncelleme')"><i class="fas fa-save"></i> Güncelle</button>
+                </div>
+            </div>
+
+            <!-- Mavi Tik Başvurusu -->
+            <div id="verificationSection" class="settings-section">
+                <div class="settings-card">
+                    <h3><i class="fas fa-check-circle" style="color:var(--verified)"></i> Hesap Onayı (Mavi Tik)</h3>
+                    
+                    <div id="verificationStatusBadge" class="verification-status none"><i class="fas fa-circle"></i> Onaylanmamış</div>
+
+                    <p style="color:var(--text-secondary);margin-bottom:20px">Mavi tik, hesabınızın Nexus tarafından doğrulandığını gösterir.</p>
+
+                    <div style="background:rgba(99,102,241,0.05);border:1px solid rgba(99,102,241,0.2);border-radius:8px;padding:16px;margin-bottom:20px">
+                        <h4 style="color:var(--primary);margin-bottom:8px"><i class="fas fa-info-circle"></i> Kriterler</h4>
+                        <ul style="color:var(--text-secondary);font-size:14px;padding-left:20px">
+                            <li>Aktif bir kullanıcı olmalısınız</li>
+                            <li>Gerçek bir kişi veya kuruluşu temsil etmelisiniz</li>
+                            <li>Platform kurallarına uygun davranış</li>
+                        </ul>
+                    </div>
+
+                    <form id="verificationForm">
+                        <div class="form-group"><label>Neden onaylanmalısınız?</label><textarea id="verifReason" placeholder="Detaylıca açıklayın..." required></textarea></div>
+                        <div class="form-group"><label>Platforma katkınız ne olacak?</label><textarea id="verifContribution" placeholder="Nasıl katkıda bulunacaksınız?" required></textarea></div>
+                        <button type="submit" class="btn-gradient"><i class="fas fa-paper-plane"></i> Başvuruyu Gönder</button>
+                    </form>
+
+                    <div id="pendingStatus" style="display:none">
+                        <div class="verification-status pending"><i class="fas fa-clock"></i> Başvuru İnceleniyor</div>
+                        <p style="color:var(--text-secondary)">Başvurunuz admin ekibi tarafından inceleniyor.</p>
+                    </div>
+
+                    <div id="approvedStatus" style="display:none">
+                        <div class="verification-status approved"><i class="fas fa-check-circle"></i> Onaylandı</div>
+                        <p style="color:var(--text-secondary)">Tebrikler! Hesabınız onaylandı.</p>
+                    </div>
+
+                    <div id="rejectedStatus" style="display:none">
+                        <div class="verification-status rejected"><i class="fas fa-times-circle"></i> Reddedildi</div>
+                        <div class="rejection-feedback"><h4>Admin Açıklaması:</h4><p id="rejectionReason">Başvurunuz kriterleri karşılamıyor.</p></div>
+                        <button class="btn-outline" style="margin-top:12px" onclick="reapply()"><i class="fas fa-redo"></i> Tekrar Başvur</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tehlike Bölgesi -->
+            <div id="dangerSection" class="settings-section">
+                <div class="settings-card danger-zone">
+                    <h3><i class="fas fa-exclamation-triangle"></i> Hesabı Dondur</h3>
+                    <p style="color:var(--text-secondary);margin-bottom:16px">Hesabınızı geçici olarak dondurun.</p>
+                    <button class="btn-outline" style="border-color:#ef4444;color:#ef4444" onclick="alert('Demo: Hesap dondurma')">Hesabı Dondur</button>
+                </div>
+                <div class="settings-card danger-zone">
+                    <h3><i class="fas fa-trash-alt"></i> Hesabı Sil</h3>
+                    <p style="color:var(--text-secondary);margin-bottom:16px">Bu işlem geri alınamaz!</p>
+                    <button class="btn-outline" style="border-color:#ef4444;color:#ef4444;background:rgba(239,68,68,0.1)" onclick="if(confirm('Hesabınızı kalıcı olarak silmek istediğinize emin misiniz?')){localStorage.clear();window.location.href='../index.html'}"><i class="fas fa-trash"></i> Hesabı Sil</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const user = JSON.parse(localStorage.getItem('currentUser')) || {};
+        
+        // Profil bilgilerini yükle
+        document.getElementById('fullNameInput').value = user.fullName || '';
+        document.getElementById('usernameInput').value = user.username || '';
+        document.getElementById('bioInput').value = user.bio || '';
+        document.getElementById('emailInput').value = user.email || '';
+        document.getElementById('locationInput').value = user.location || '';
+        document.getElementById('websiteInput').value = user.website || '';
+
+        // Verifikasyon durumu
+        if (user.verificationStatus === 'approved') {
+            document.getElementById('verificationForm').style.display = 'none';
+            document.getElementById('approvedStatus').style.display = 'block';
+            document.getElementById('verificationStatusBadge').className = 'verification-status approved';
+            document.getElementById('verificationStatusBadge').innerHTML = '<i class="fas fa-check-circle"></i> Onaylandı';
+        } else if (user.verificationStatus === 'pending') {
+            document.getElementById('verificationForm').style.display = 'none';
+            document.getElementById('pendingStatus').style.display = 'block';
+            document.getElementById('verificationStatusBadge').className = 'verification-status pending';
+            document.getElementById('verificationStatusBadge').innerHTML = '<i class="fas fa-clock"></i> İnceleniyor';
+        } else if (user.verificationStatus === 'rejected') {
+            document.getElementById('verificationForm').style.display = 'none';
+            document.getElementById('rejectedStatus').style.display = 'block';
+            document.getElementById('rejectionReason').textContent = user.rejectionReason || 'Başvurunuz reddedildi.';
+            document.getElementById('verificationStatusBadge').className = 'verification-status rejected';
+            document.getElementById('verificationStatusBadge').innerHTML = '<i class="fas fa-times-circle"></i> Reddedildi';
+        }
+
+        function showSection(name, btn) {
+            document.querySelectorAll('.settings-section').forEach(s => s.classList.remove('active'));
+            document.getElementById(name + 'Section').classList.add('active');
+            document.querySelectorAll('.settings-nav button').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+
+        function saveProfile() {
+            user.fullName = document.getElementById('fullNameInput').value;
+            user.username = document.getElementById('usernameInput').value;
+            user.bio = document.getElementById('bioInput').value;
+            user.location = document.getElementById('locationInput').value;
+            user.website = document.getElementById('websiteInput').value;
+            localStorage.setItem('currentUser', JSON.stringify(user));
+            alert('✅ Profil bilgileri kaydedildi!');
+        }
+
+        document.getElementById('verificationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const reason = document.getElementById('verifReason').value.trim();
+            const contribution = document.getElementById('verifContribution').value.trim();
+            if (!reason || !contribution) { alert('Lütfen tüm alanları doldurun.'); return; }
+            
+            document.getElementById('verificationForm').style.display = 'none';
+            document.getElementById('pendingStatus').style.display = 'block';
+            document.getElementById('verificationStatusBadge').className = 'verification-status pending';
+            document.getElementById('verificationStatusBadge').innerHTML = '<i class="fas fa-clock"></i> İnceleniyor';
+            
+            user.verificationStatus = 'pending';
+            localStorage.setItem('currentUser', JSON.stringify(user));
+            alert('✅ Başvurunuz alındı! Admin ekibi inceleyecek.');
+        });
+
+        function reapply() {
+            document.getElementById('rejectedStatus').style.display = 'none';
+            document.getElementById('verificationForm').style.display = 'block';
+            document.getElementById('verificationStatusBadge').className = 'verification-status none';
+            document.getElementById('verificationStatusBadge').innerHTML = '<i class="fas fa-circle"></i> Onaylanmamış';
+            user.verificationStatus = 'none';
+            localStorage.setItem('currentUser', JSON.stringify(user));
+        }
+    </script>
+</body>
+</html>

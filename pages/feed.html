@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ana Sayfa - Nexus Social Forum</title>
+    <link rel="stylesheet" href="../css/dark-theme.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <!-- Mobile Header -->
+    <div class="mobile-header">
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+        </button>
+        <h1 class="mobile-logo">NEXUS</h1>
+        <button class="mobile-search-btn">
+            <i class="fas fa-search"></i>
+        </button>
+    </div>
+
+    <!-- Sidebar -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-infinity"></i>
+                <span>NEXUS</span>
+            </a>
+        </div>
+        
+        <ul class="nav-links">
+            <li class="active">
+                <a href="feed.html">
+                    <i class="fas fa-home"></i>
+                    <span>Ana Sayfa</span>
+                </a>
+            </li>
+            <li>
+                <a href="explore.html">
+                    <i class="fas fa-compass"></i>
+                    <span>Keşfet</span>
+                </a>
+            </li>
+            <li>
+                <a href="notifications.html">
+                    <i class="fas fa-bell"></i>
+                    <span>Bildirimler</span>
+                    <span class="badge" id="notifBadge" style="display:none">0</span>
+                </a>
+            </li>
+            <li>
+                <a href="messages.html">
+                    <i class="fas fa-envelope"></i>
+                    <span>Mesajlar</span>
+                </a>
+            </li>
+            <li>
+                <a href="profile.html">
+                    <i class="fas fa-user"></i>
+                    <span>Profil</span>
+                </a>
+            </li>
+            <li>
+                <a href="settings.html">
+                    <i class="fas fa-cog"></i>
+                    <span>Ayarlar</span>
+                </a>
+            </li>
+        </ul>
+
+        <button class="create-post-btn btn-gradient" id="openPostModal">
+            <i class="fas fa-plus-circle"></i>
+            <span>Gönderi Oluştur</span>
+        </button>
+
+        <div class="sidebar-footer">
+            <div class="current-user" id="currentUserInfo">
+                <img src="https://ui-avatars.com/api/?name=User&background=6366f1&color=fff&size=36" alt="Avatar" class="user-avatar-sm" id="sidebarAvatar">
+                <div class="current-user-info">
+                    <span class="current-username" id="sidebarUsername">Kullanıcı</span>
+                    <span class="current-handle" id="sidebarHandle">@kullanici</span>
+                </div>
+                <button class="logout-btn" id="logoutBtn" title="Çıkış Yap">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Post Creator -->
+        <div class="post-creator glass-card">
+            <div class="creator-header">
+                <img src="https://ui-avatars.com/api/?name=User&background=6366f1&color=fff&size=48" alt="Avatar" class="creator-avatar" id="creatorAvatar">
+                <textarea 
+                    class="post-input" 
+                    id="postContent"
+                    placeholder="Neler oluyor?"
+                    rows="1"
+                    maxlength="500"
+                ></textarea>
+            </div>
+            
+            <div class="image-preview-container" id="imagePreviewContainer" style="display:none">
+                <div class="image-preview-grid" id="imagePreviewGrid"></div>
+            </div>
+
+            <div class="tagged-users" id="taggedUsersContainer" style="display:none">
+                <span class="tagged-label">Etiketlenenler:</span>
+                <div class="tagged-list" id="taggedUsersList"></div>
+            </div>
+            
+            <div class="creator-footer">
+                <div class="creator-actions">
+                    <input type="file" id="imageUpload" accept="image/*" multiple hidden>
+                    <button class="action-btn" title="Fotoğraf ekle" onclick="document.getElementById('imageUpload').click()">
+                        <i class="fas fa-image"></i>
+                    </button>
+                    <button class="action-btn" id="cameraBtn" title="Kamera ile çek">
+                        <i class="fas fa-camera"></i>
+                    </button>
+                    <button class="action-btn" id="tagUserBtn" title="Kişi etiketle">
+                        <i class="fas fa-user-tag"></i>
+                    </button>
+                </div>
+                <div class="creator-right">
+                    <span class="char-count" id="charCount">0/500</span>
+                    <button class="share-btn btn-gradient" id="sharePostBtn" disabled>
+                        <i class="fas fa-paper-plane"></i>
+                        <span>Paylaş</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feed Filter -->
+        <div class="feed-filter">
+            <button class="filter-btn active" data-filter="foryou">Senin İçin</button>
+            <button class="filter-btn" data-filter="following">Takip Edilenler</button>
+            <button class="filter-btn" data-filter="popular">Popüler</button>
+        </div>
+
+        <!-- Posts Feed -->
+        <div class="posts-feed" id="postsFeed">
+            <!-- Post 1 - Onaylı hesap -->
+            <article class="post-card glass-card">
+                <div class="post-header">
+                    <img src="https://ui-avatars.com/api/?name=Sarah+Wilson&background=8b5cf6&color=fff&size=48" alt="Avatar" class="post-avatar">
+                    <div class="post-user-info">
+                        <div class="user-name-row">
+                            <span class="post-username">Sarah Wilson</span>
+                            <i class="fas fa-check-circle verified-badge"></i>
+                        </div>
+                        <span class="post-time">@sarahwilson · 2 saat önce</span>
+                    </div>
+                    <button class="post-options-btn" onclick="togglePostMenu(this)">
+                        <i class="fas fa-ellipsis-h"></i>
+                    </button>
+                    <div class="post-menu" style="display:none">
+                        <button onclick="this.closest('.post-card').remove()" class="danger">
+                            <i class="fas fa-trash"></i> Sil
+                        </button>
+                        <button>
+                            <i class="fas fa-flag"></i> Bildir
+                        </button>
+                        <button>
+                            <i class="fas fa-link"></i> Bağlantıyı Kopyala
+                        </button>
+                    </div>
+                </div>
+
+                <div class="post-content">
+                    <p>Yeni projeye başladık! Çok heyecanlıyım 🚀 #teknoloji #yazılım</p>
+                </div>
+
+                <div class="post-images">
+                    <img src="https://picsum.photos/600/400?random=1" alt="Post image" class="post-image" onclick="openImageModal(this.src)">
+                </div>
+
+                <div class="post-stats">
+                    <span class="stat-item">
+                        <i class="fas fa-heart text-danger"></i> 
+                        <span class="likes-count">124</span> beğeni
+                    </span>
+                    <span class="stat-item">
+                        <i class="fas fa-comment"></i> 
+                        <span class="comments-count">23</span> yorum
+                    </span>
+                </div>
+
+                <div class="post-actions">
+                    <button class="post-action-btn like-btn" onclick="toggleLike(this)">
+                        <i class="far fa-heart"></i>
+                        <span>Beğen</span>
+                    </button>
+                    <button class="post-action-btn" onclick="this.closest('.post-card').querySelector('.comment-input').focus()">
+                        <i class="far fa-comment"></i>
+                        <span>Yorum</span>
+                    </button>
+                    <button class="post-action-btn">
+                        <i class="far fa-bookmark"></i>
+                        <span>Kaydet</span>
+                    </button>
+                    <button class="post-action-btn">
+                        <i class="fas fa-share"></i>
+                        <span>Paylaş</span>
+                    </button>
+                </div>
+
+                <div class="pinned-comment">
+                    <div class="pinned-header">
+                        <i class="fas fa-thumbtack pin-icon"></i>
+                        <span>Sabitlenmiş yorum</span>
+                    </div>
+                    <div class="pinned-content">
+                        <strong>Sarah Wilson</strong>
+                        <i class="fas fa-check-circle verified-badge" style="font-size:14px"></i>
+                        <p>Bu konuda çok heyecanlıyım! Detayları yakında paylaşacağım.</p>
+                    </div>
+                </div>
+
+                <div class="comments-section">
+                    <div class="comment">
+                        <img src="https://ui-avatars.com/api/?name=John+Doe&background=22c55e&color=fff&size=36" alt="Avatar" class="comment-avatar">
+                        <div class="comment-body">
+                            <div class="comment-header">
+                                <strong>John Doe</strong>
+                                <span class="comment-time">1 saat önce</span>
+                            </div>
+                            <p class="comment-text">Harika görünüyor! Başarılar dilerim 👏</p>
+                            <div class="comment-actions">
+                                <button class="comment-action-btn" onclick="toggleCommentLike(this)">
+                                    <i class="far fa-heart"></i> 12
+                                </button>
+                                <button class="comment-action-btn">Yanıtla</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="comment">
+                        <img src="https://ui-avatars.com/api/?name=Alex+Turner&background=ef4444&color=fff&size=36" alt="Avatar" class="comment-avatar">
+                        <div class="comment-body">
+                            <div class="comment-header">
+                                <strong>Alex Turner</strong>
+                                <span class="comment-time">45 dakika önce</span>
+                            </div>
+                            <p class="comment-text">Projemden bir görüntü:</p>
+                            <img src="https://picsum.photos/300/200?random=2" alt="Comment image" class="comment-image" onclick="openImageModal(this.src)">
+                            <div class="comment-actions">
+                                <button class="comment-action-btn" onclick="toggleCommentLike(this)">
+                                    <i class="far fa-heart"></i> 8
+                                </button>
+                                <button class="comment-action-btn">Yanıtla</button>
+                                <button class="comment-action-btn pin-comment-btn" title="Yorumu sabitle" onclick="pinComment(this)">
+                                    <i class="fas fa-thumbtack"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="add-comment">
+                    <img src="https://ui-avatars.com/api/?name=User&background=6366f1&color=fff&size=36" alt="Avatar" class="comment-avatar">
+                    <div class="comment-input-wrapper">
+                        <input 
+                            type="text" 
+                            class="comment-input" 
+                            placeholder="Yorum ekle..."
+                            onkeypress="if(event.key==='Enter' && this.value.trim()) addComment(this)"
+                        >
+                        <div class="comment-input-actions">
+                            <button class="action-btn-mini" title="Resim ekle">
+                                <i class="far fa-image"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Post 2 -->
+            <article class="post-card glass-card">
+                <div class="post-header">
+                    <img src="https://ui-avatars.com/api/?name=Alex+Turner&background=ef4444&color=fff&size=48" alt="Avatar" class="post-avatar">
+                    <div class="post-user-info">
+                        <div class="user-name-row">
+                            <span class="post-username">Alex Turner</span>
+                        </div>
+                        <span class="post-time">@alexturner · 5 saat önce</span>
+                    </div>
+                    <button class="post-options-btn" onclick="togglePostMenu(this)">
+                        <i class="fas fa-ellipsis-h"></i>
+                    </button>
+                    <div class="post-menu" style="display:none">
+                        <button onclick="this.closest('.post-card').remove()" class="danger">
+                            <i class="fas fa-trash"></i> Sil
+                        </button>
+                        <button><i class="fas fa-flag"></i> Bildir</button>
+                    </div>
+                </div>
+
+                <div class="post-content">
+                    <p>Firebase ile full-stack geliştirme yapmak çok kolay! #firebase #webdev</p>
+                </div>
+
+                <div class="post-stats">
+                    <span class="stat-item"><i class="fas fa-heart text-danger"></i> <span class="likes-count">89</span> beğeni</span>
+                    <span class="stat-item"><i class="fas fa-comment"></i> <span class="comments-count">15</span> yorum</span>
+                </div>
+
+                <div class="post-actions">
+                    <button class="post-action-btn like-btn" onclick="toggleLike(this)">
+                        <i class="far fa-heart"></i><span>Beğen</span>
+                    </button>
+                    <button class="post-action-btn" onclick="this.closest('.post-card').querySelector('.comment-input').focus()">
+                        <i class="far fa-comment"></i><span>Yorum</span>
+                    </button>
+                    <button class="post-action-btn"><i class="far fa-bookmark"></i><span>Kaydet</span></button>
+                    <button class="post-action-btn"><i class="fas fa-share"></i><span>Paylaş</span></button>
+                </div>
+
+                <div class="add-comment">
+                    <img src="https://ui-avatars.com/api/?name=User&background=6366f1&color=fff&size=36" alt="Avatar" class="comment-avatar">
+                    <div class="comment-input-wrapper">
+                        <input type="text" class="comment-input" placeholder="Yorum ekle..." onkeypress="if(event.key==='Enter' && this.value.trim()) addComment(this)">
+                    </div>
+                </div>
+            </article>
+
+            <!-- Post 3 - Etiketli -->
+            <article class="post-card glass-card">
+                <div class="post-header">
+                    <img src="https://ui-avatars.com/api/?name=Emily+Clark&background=f59e0b&color=fff&size=48" alt="Avatar" class="post-avatar">
+                    <div class="post-user-info">
+                        <div class="user-name-row">
+                            <span class="post-username">Emily Clark</span>
+                            <i class="fas fa-check-circle verified-badge"></i>
+                        </div>
+                        <span class="post-time">@emilyclark · 8 saat önce</span>
+                    </div>
+                    <button class="post-options-btn" onclick="togglePostMenu(this)">
+                        <i class="fas fa-ellipsis-h"></i>
+                    </button>
+                    <div class="post-menu" style="display:none">
+                        <button onclick="this.closest('.post-card').remove()" class="danger">
+                            <i class="fas fa-trash"></i> Sil
+                        </button>
+                        <button><i class="fas fa-flag"></i> Bildir</button>
+                    </div>
+                </div>
+
+                <div class="post-content">
+                    <p>Bugün harika bir workshop gerçekleştirdik! Katılan herkese teşekkürler 🙏 @sarahwilson @alexturner</p>
+                </div>
+
+                <div class="post-images">
+                    <img src="https://picsum.photos/600/400?random=3" alt="Post image" class="post-image" onclick="openImageModal(this.src)">
+                </div>
+
+                <div class="post-stats">
+                    <span class="stat-item"><i class="fas fa-heart text-danger"></i> <span class="likes-count">256</span> beğeni</span>
+                    <span class="stat-item"><i class="fas fa-comment"></i> <span class="comments-count">42</span> yorum</span>
+                </div>
+
+                <div class="post-actions">
+                    <button class="post-action-btn like-btn liked" onclick="toggleLike(this)">
+                        <i class="fas fa-heart"></i><span>Beğen</span>
+                    </button>
+                    <button class="post-action-btn" onclick="this.closest('.post-card').querySelector('.comment-input').focus()">
+                        <i class="far fa-comment"></i><span>Yorum</span>
+                    </button>
+                    <button class="post-action-btn"><i class="far fa-bookmark"></i><span>Kaydet</span></button>
+                    <button class="post-action-btn"><i class="fas fa-share"></i><span>Paylaş</span></button>
+                </div>
+
+                <div class="add-comment">
+                    <img src="https://ui-avatars.com/api/?name=User&background=6366f1&color=fff&size=36" alt="Avatar" class="comment-avatar">
+                    <div class="comment-input-wrapper">
+                        <input type="text" class="comment-input" placeholder="Yorum ekle..." onkeypress="if(event.key==='Enter' && this.value.trim()) addComment(this)">
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <div class="load-more">
+            <button class="btn-outline" id="loadMoreBtn">
+                <i class="fas fa-spinner"></i> Daha Fazla Yükle
+            </button>
+        </div>
+    </main>
+
+    <!-- Right Sidebar -->
+    <aside class="right-sidebar">
+        <div class="search-container">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" class="search-input" placeholder="Nexus'ta Ara">
+        </div>
+
+        <div class="card glass-card">
+            <h3 class="card-title">Senin İçin Trendler</h3>
+            <div class="trend-item">
+                <span class="trend-category">Teknoloji · Trend</span>
+                <h4>#YapayZeka2024</h4>
+                <span class="trend-count">12.4B gönderi</span>
+            </div>
+            <div class="trend-item">
+                <span class="trend-category">Yazılım · Trend</span>
+                <h4>#WebDevelopment</h4>
+                <span class="trend-count">8.1B gönderi</span>
+            </div>
+            <div class="trend-item">
+                <span class="trend-category">Oyun · Trend</span>
+                <h4>#GamingCommunity</h4>
+                <span class="trend-count">5.2B gönderi</span>
+            </div>
+            <button class="show-more-link">Daha fazla göster</button>
+        </div>
+
+        <div class="card glass-card">
+            <h3 class="card-title">Kimi takip etmeli</h3>
+            <div class="suggestion-item">
+                <img src="https://ui-avatars.com/api/?name=Mike+Johnson&background=06b6d4&color=fff&size=40" alt="Avatar" class="suggestion-avatar">
+                <div class="suggestion-info">
+                    <span class="suggestion-name">Mike Johnson <i class="fas fa-check-circle verified-badge" style="font-size:14px"></i></span>
+                    <span class="suggestion-handle">@mikejohnson</span>
+                </div>
+                <button class="btn-gradient btn-sm follow-btn">Takip Et</button>
+            </div>
+            <div class="suggestion-item">
+                <img src="https://ui-avatars.com/api/?name=Lisa+Park&background=ec4899&color=fff&size=40" alt="Avatar" class="suggestion-avatar">
+                <div class="suggestion-info">
+                    <span class="suggestion-name">Lisa Park</span>
+                    <span class="suggestion-handle">@lisapark</span>
+                </div>
+                <button class="btn-gradient btn-sm follow-btn">Takip Et</button>
+            </div>
+            <button class="show-more-link">Daha fazla göster</button>
+        </div>
+
+        <div class="sidebar-footer-links">
+            <a href="#">Hakkında</a>
+            <a href="#">Yardım</a>
+            <a href="#">Koşullar</a>
+            <a href="#">Gizlilik</a>
+            <a href="#">Çerezler</a>
+            <a href="#">Reklam</a>
+            <span class="copyright">© 2024 Nexus Social Forum</span>
+        </div>
+    </aside>
+
+    <!-- Image Modal -->
+    <div class="modal" id="imageModal">
+        <span class="modal-close" onclick="document.getElementById('imageModal').style.display='none'">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+
+    <!-- Camera Modal -->
+    <div class="modal" id="cameraModal">
+        <div class="modal-content" style="max-width:600px;background:var(--bg-card);padding:20px;border-radius:12px;">
+            <div class="modal-header">
+                <h3>Fotoğraf Çek</h3>
+                <span class="modal-close" onclick="closeCamera()" style="position:static;font-size:24px;cursor:pointer">&times;</span>
+            </div>
+            <video id="cameraPreview" autoplay playsinline style="width:100%;border-radius:8px;margin-bottom:12px;background:#000"></video>
+            <canvas id="cameraCanvas" style="display:none;"></canvas>
+            <div class="camera-controls">
+                <button class="btn-gradient" onclick="capturePhoto()"><i class="fas fa-camera"></i> Çek</button>
+                <button class="btn-outline" onclick="closeCamera()">İptal</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============ KULLANICI BİLGİSİ ============
+        const currentUser = JSON.parse(localStorage.getItem('currentUser')) || {
+            username: 'kullanici',
+            fullName: 'Kullanıcı',
+            email: 'user@nexus.com'
+        };
+        
+        document.getElementById('sidebarUsername').textContent = currentUser.fullName || currentUser.username;
+        document.getElementById('sidebarHandle').textContent = '@' + (currentUser.username || 'kullanici');
+        document.getElementById('creatorAvatar').src = `https://ui-avatars.com/api/?name=${encodeURIComponent(currentUser.fullName || currentUser.username)}&background=6366f1&color=fff&size=48`;
+        document.getElementById('sidebarAvatar').src = `https://ui-avatars.com/api/?name=${encodeURIComponent(currentUser.fullName || currentUser.username)}&background=6366f1&color=fff&size=36`;
+
+        // ============ MOBİL SİDEBAR ============
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+            document.getElementById('sidebar').classList.toggle('active');
+            document.getElementById('sidebarOverlay').classList.toggle('active');
+        });
+        
+        document.getElementById('sidebarOverlay').addEventListener('click', () => {
+            document.getElementById('sidebar').classList.remove('active');
+            document.getElementById('sidebarOverlay').classList.remove('active');
+        });
+
+        // ============ ÇIKIŞ ============
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            if (confirm('Çıkış yapmak istediğinize emin misiniz?')) {
+                localStorage.removeItem('currentUser');
+                localStorage.removeItem('isLoggedIn');
+                window.location.href = '../index.html';
+            }
+        });
+
+        // ============ PAYLAŞIM ============
+        const postContent = document.getElementById('postContent');
+        const charCount = document.getElementById('charCount');
+        const shareBtn = document.getElementById('sharePostBtn');
+        
+        postContent.addEventListener('input', () => {
+            const len = postContent.value.length;
+            charCount.textContent = `${len}/500`;
+            charCount.style.color = len > 450 ? 'var(--warning)' : len > 490 ? 'var(--danger)' : 'var(--text-tertiary)';
+            shareBtn.disabled = len === 0;
+        });
+        
+        // Resim yükleme
+        document.getElementById('imageUpload').addEventListener('change', function(e) {
+            const files = Array.from(e.target.files);
+            const container = document.getElementById('imagePreviewContainer');
+            const grid = document.getElementById('imagePreviewGrid');
+            
+            if (files.length > 0) {
+                container.style.display = 'block';
+                files.forEach((file, index) => {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        const div = document.createElement('div');
+                        div.className = 'preview-item';
+                        div.innerHTML = `
+                            <img src="${e.target.result}" alt="Preview">
+                            <button class="remove-preview" onclick="this.parentElement.remove(); if(!document.querySelector('.preview-item')) document.getElementById('imagePreviewContainer').style.display='none'">&times;</button>
+                        `;
+                        grid.appendChild(div);
+                    };
+                    reader.readAsDataURL(file);
+                });
+            }
+        });
+        
+        // Paylaş
+        shareBtn.addEventListener('click', () => {
+            const content = postContent.value.trim();
+            if (!content) return;
+            
+            const postsFeed = document.getElementById('postsFeed');
+            const now = new Date();
+            const timeStr = 'Az önce';
+            
+            const newPost = document.createElement('article');
+            newPost.className = 'post-card glass-card';
+            newPost.style.animation = 'fadeInUp 0.4s ease';
+            newPost.innerHTML = `
+                <div class="post-header">
+                    <img src="https://ui-avatars.com/api/?name=${encodeURIComponent(currentUser.fullName || currentUser.username)}&background=6366f1&color=fff&size=48" alt="Avatar" class="post-avatar">
+                    <div class="post-user-info">
+                        <div class="user-name-row">
+                            <span class="post-username">${currentUser.fullName || currentUser.username}</span>
+                        </div>
+                        <span class="post-time">@${currentUser.username || 'kullanici'} · ${timeStr}</span>
+                    </div>
+                    <button class="post-options-btn" onclick="togglePostMenu(this)">
+                        <i class="fas fa-ellipsis-h"></i>
+                    </button>
+                    <div class="post-menu" style="display:none">
+                        <button onclick="this.closest('.post-card').remove()" class="danger"><i class="fas fa-trash"></i> Sil</button>
+                    </div>
+                </div>
+                <div class="post-content"><p>${content}</p></div>
+                <div class="post-stats">
+                    <span class="stat-item"><i class="fas fa-heart text-danger"></i> <span class="likes-count">0</span> beğeni</span>
+                    <span class="stat-item"><i class="fas fa-comment"></i> <span class="comments-count">0</span> yorum</span>
+                </div>
+                <div class="post-actions">
+                    <button class="post-action-btn like-btn" onclick="toggleLike(this)"><i class="far fa-heart"></i><span>Beğen</span></button>
+                    <button class="post-action-btn" onclick="this.closest('.post-card').querySelector('.comment-input').focus()"><i class="far fa-comment"></i><span>Yorum</span></button>
+                    <button class="post-action-btn"><i class="far fa-bookmark"></i><span>Kaydet</span></button>
+                    <button class="post-action-btn"><i class="fas fa-share"></i><span>Paylaş</span></button>
+                </div>
+                <div class="add-comment">
+                    <img src="https://ui-avatars.com/api/?name=${encodeURIComponent(currentUser.fullName || currentUser.username)}&background=6366f1&color=fff&size=36" alt="Avatar" class="comment-avatar">
+                    <div class="comment-input-wrapper">
+                        <input type="text" class="comment-input" placeholder="Yorum ekle..." onkeypress="if(event.key==='Enter' && this.value.trim()) addComment(this)">
+                    </div>
+                </div>
+            `;
+            
+            postsFeed.insertBefore(newPost, postsFeed.firstChild);
+            
+            // Temizle
+            postContent.value = '';
+            charCount.textContent = '0/500';
+            shareBtn.disabled = true;
+            document.getElementById('imagePreviewContainer').style.display = 'none';
+            document.getElementById('imagePreviewGrid').innerHTML = '';
+        });
+        
+        // ============ BEĞENİ ============
+        function toggleLike(btn) {
+            const icon = btn.querySelector('i');
+            const isLiked = icon.classList.contains('fas');
+            const countSpan = btn.closest('.post-card').querySelector('.likes-count');
+            let count = parseInt(countSpan.textContent);
+            
+            if (isLiked) {
+                icon.classList.replace('fas', 'far');
+                btn.classList.remove('liked');
+                countSpan.textContent = Math.max(0, count - 1);
+            } else {
+                icon.classList.replace('far', 'fas');
+                btn.classList.add('liked');
+                countSpan.textContent = count + 1;
+                icon.style.animation = 'none';
+                icon.offsetHeight;
+                icon.style.animation = 'heartBeat 0.4s ease';
+            }
+        }
+        
+        function toggleCommentLike(btn) {
+            const icon = btn.querySelector('i');
+            if (icon.classList.contains('fas')) {
+                icon.classList.replace('fas', 'far');
+            } else {
+                icon.classList.replace('far', 'fas');
+            }
+        }
+        
+        // ============ YORUM ============
+        function addComment(input) {
+            const text = input.value.trim();
+            if (!text) return;
+            
+            const postCard = input.closest('.post-card');
+            let commentsSection = postCard.querySelector('.comments-section');
+            
+            if (!commentsSection) {
+                commentsSection = document.createElement('div');
+                commentsSection.className = 'comments-section';
+                const addCommentDiv = postCard.querySelector('.add-comment');
+                addCommentDiv.parentNode.insertBefore(commentsSection, addCommentDiv);
+            }
+            
+            const newComment = document.createElement('div');
+            newComment.className = 'comment';
+            newComment.style.animation = 'fadeInUp 0.3s ease';
+            newComment.innerHTML = `
+                <img src="https://ui-avatars.com/api/?name=${encodeURIComponent(currentUser.fullName || currentUser.username)}&background=6366f1&color=fff&size=36" alt="Avatar" class="comment-avatar">
+                <div class="comment-body">
+                    <div class="comment-header">
+                        <strong>${currentUser.fullName || currentUser.username}</strong>
+                        <span class="comment-time">Az önce</span>
+                    </div>
+                    <p class="comment-text">${text}</p>
+                    <div class="comment-actions">
+                        <button class="comment-action-btn" onclick="toggleCommentLike(this)"><i class="far fa-heart"></i> 0</button>
+                        <button class="comment-action-btn">Yanıtla</button>
+                        <button class="comment-action-btn pin-comment-btn" title="Sabitle" onclick="pinComment(this)"><i class="fas fa-thumbtack"></i></button>
+                    </div>
+                </div>
+            `;
+            
+            commentsSection.appendChild(newComment);
+            input.value = '';
+            
+            const countEl = postCard.querySelector('.comments-count');
+            if (countEl) countEl.textContent = parseInt(countEl.textContent) + 1;
+        }
+        
+        // ============ YORUM SABİTLEME ============
+        function pinComment(btn) {
+            const comment = btn.closest('.comment');
+            const postCard = btn.closest('.post-card');
+            let pinnedSection = postCard.querySelector('.pinned-comment');
+            
+            if (!pinnedSection) {
+                pinnedSection = document.createElement('div');
+                pinnedSection.className = 'pinned-comment';
+                const commentsSection = postCard.querySelector('.comments-section');
+                commentsSection.parentNode.insertBefore(pinnedSection, commentsSection);
+            }
+            
+            const commentContent = comment.querySelector('.comment-body').cloneNode(true);
+            commentContent.querySelector('.comment-actions')?.remove();
+            
+            pinnedSection.innerHTML = `
+                <div class="pinned-header">
+                    <i class="fas fa-thumbtack pin-icon"></i>
+                    <span>Sabitlenmiş yorum</span>
+                </div>
+                <div class="pinned-content"></div>
+            `;
+            pinnedSection.querySelector('.pinned-content').appendChild(commentContent);
+            
+            btn.querySelector('i').style.color = 'var(--primary)';
+        }
+        
+        // ============ POST MENÜ ============
+        function togglePostMenu(btn) {
+            const menu = btn.nextElementSibling;
+            const isVisible = menu.style.display === 'block';
+            
+            document.querySelectorAll('.post-menu').forEach(m => m.style.display = 'none');
+            menu.style.display = isVisible ? 'none' : 'block';
+            
+            if (!isVisible) {
+                setTimeout(() => {
+                    document.addEventListener('click', function closeMenu(e) {
+                        if (!btn.contains(e.target) && !menu.contains(e.target)) {
+                            menu.style.display = 'none';
+                            document.removeEventListener('click', closeMenu);
+                        }
+                    });
+                }, 10);
+            }
+        }
+        
+        // ============ MODAL ============
+        function openImageModal(src) {
+            document.getElementById('imageModal').style.display = 'block';
+            document.getElementById('modalImage').src = src;
+        }
+        
+        window.onclick = function(event) {
+            if (event.target === document.getElementById('imageModal')) {
+                document.getElementById('imageModal').style.display = 'none';
+            }
+            if (event.target === document.getElementById('cameraModal')) {
+                closeCamera();
+            }
+        };
+        
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                document.getElementById('imageModal').style.display = 'none';
+                closeCamera();
+            }
+        });
+        
+        // ============ KAMERA ============
+        let stream = null;
+        
+        document.getElementById('cameraBtn').addEventListener('click', async () => {
+            document.getElementById('cameraModal').style.display = 'block';
+            try {
+                stream = await navigator.mediaDevices.getUserMedia({ video: true });
+                document.getElementById('cameraPreview').srcObject = stream;
+            } catch (err) {
+                alert('Kamera erişimi reddedildi: ' + err.message);
+                closeCamera();
+            }
+        });
+        
+        function capturePhoto() {
+            const video = document.getElementById('cameraPreview');
+            const canvas = document.getElementById('cameraCanvas');
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            canvas.getContext('2d').drawImage(video, 0, 0);
+            
+            const container = document.getElementById('imagePreviewContainer');
+            const grid = document.getElementById('imagePreviewGrid');
+            container.style.display = 'block';
+            
+            const div = document.createElement('div');
+            div.className = 'preview-item';
+            div.innerHTML = `
+                <img src="${canvas.toDataURL('image/png')}" alt="Kamera">
+                <button class="remove-preview" onclick="this.parentElement.remove(); if(!document.querySelector('.preview-item')) document.getElementById('imagePreviewContainer').style.display='none'">&times;</button>
+            `;
+            grid.appendChild(div);
+            
+            closeCamera();
+        }
+        
+        function closeCamera() {
+            document.getElementById('cameraModal').style.display = 'none';
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
+                stream = null;
+            }
+        }
+        
+        // ============ ETİKETLEME ============
+        document.getElementById('tagUserBtn').addEventListener('click', () => {
+            const username = prompt('Etiketlemek istediğiniz kullanıcı adı (@ olmadan):');
+            if (username && username.trim()) {
+                postContent.value += ` @${username.trim()}`;
+                postContent.focus();
+                charCount.textContent = `${postContent.value.length}/500`;
+                shareBtn.disabled = false;
+                
+                const container = document.getElementById('taggedUsersContainer');
+                const list = document.getElementById('taggedUsersList');
+                container.style.display = 'flex';
+                const badge = document.createElement('span');
+                badge.className = 'tagged-user-badge';
+                badge.innerHTML = `@${username.trim()} <button onclick="this.parentElement.remove()">&times;</button>`;
+                list.appendChild(badge);
+            }
+        });
+        
+        // ============ FİLTRE ============
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+        
+        // ============ DAHA FAZLA YÜKLE ============
+        document.getElementById('loadMoreBtn').addEventListener('click', function() {
+            this.innerHTML = '<span class="spinner"></span> Yükleniyor...';
+            this.disabled = true;
+            
+            setTimeout(() => {
+                this.innerHTML = '<i class="fas fa-check"></i> Tüm gönderiler yüklendi';
+                setTimeout(() => {
+                    this.innerHTML = '<i class="fas fa-spinner"></i> Daha Fazla Yükle';
+                    this.disabled = false;
+                }, 2000);
+            }, 1500);
+        });
+        
+        // ============ TAKİP BUTONU ============
+        document.querySelectorAll('.follow-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                if (this.textContent.trim() === 'Takip Et') {
+                    this.textContent = 'Takip Ediliyor';
+                    this.style.background = 'var(--bg-tertiary)';
+                    this.style.color = 'var(--text-primary)';
+                } else {
+                    this.textContent = 'Takip Et';
+                    this.style.background = '';
+                    this.style.color = '';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keşfet - Nexus Social Forum</title>
+    <link rel="stylesheet" href="../css/dark-theme.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .explore-container { max-width: 900px; margin: 0 auto; padding: 20px; }
+        .explore-header { margin-bottom: 24px; }
+        .explore-header h1 { font-size: 28px; margin-bottom: 16px; }
+        
+        .explore-tabs { display: flex; gap: 0; background: var(--bg-secondary); border-radius: var(--radius-md); padding: 4px; margin-bottom: 24px; }
+        .explore-tab { flex: 1; background: transparent; border: none; color: var(--text-secondary); padding: 12px; cursor: pointer; border-radius: var(--radius-sm); transition: var(--transition); font-size: 14px; font-weight: 500; }
+        .explore-tab.active { background: var(--bg-tertiary); color: var(--text-primary); }
+        
+        .explore-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+        .explore-card { background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: var(--radius-lg); overflow: hidden; transition: var(--transition); cursor: pointer; }
+        .explore-card:hover { border-color: var(--border-secondary); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
+        .explore-card-image { width: 100%; height: 200px; object-fit: cover; }
+        .explore-card-body { padding: 16px; }
+        .explore-card-title { font-weight: 600; font-size: 16px; margin-bottom: 4px; }
+        .explore-card-subtitle { color: var(--text-tertiary); font-size: 13px; }
+        .explore-card-stats { display: flex; gap: 16px; margin-top: 12px; font-size: 13px; color: var(--text-secondary); }
+        .explore-card-stats span { display: flex; align-items: center; gap: 4px; }
+        
+        .trending-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+        .tag-pill { background: var(--bg-card); border: 1px solid var(--border-primary); padding: 8px 16px; border-radius: var(--radius-full); font-size: 14px; cursor: pointer; transition: var(--transition); display: flex; align-items: center; gap: 8px; }
+        .tag-pill:hover { border-color: var(--primary); background: rgba(99,102,241,0.05); }
+        .tag-pill .tag-count { color: var(--text-tertiary); font-size: 12px; }
+        
+        .popular-users { display: grid; gap: 12px; }
+        .popular-user-card { display: flex; align-items: center; gap: 12px; background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: var(--radius-md); padding: 16px; transition: var(--transition); }
+        .popular-user-card:hover { border-color: var(--border-secondary); }
+        .popular-user-avatar { width: 56px; height: 56px; border-radius: 50%; }
+        .popular-user-info { flex: 1; }
+        .popular-user-name { font-weight: 600; display: flex; align-items: center; gap: 6px; }
+        .popular-user-bio { color: var(--text-tertiary); font-size: 13px; margin-top: 4px; }
+        .popular-user-stats { display: flex; gap: 12px; margin-top: 4px; font-size: 12px; color: var(--text-secondary); }
+    </style>
+</head>
+<body>
+    <div class="mobile-header">
+        <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+        <h1 class="mobile-logo">Keşfet</h1>
+        <button class="mobile-search-btn"><i class="fas fa-search"></i></button>
+    </div>
+
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="../index.html" class="logo"><i class="fas fa-infinity"></i><span>NEXUS</span></a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="feed.html"><i class="fas fa-home"></i><span>Ana Sayfa</span></a></li>
+            <li class="active"><a href="explore.html"><i class="fas fa-compass"></i><span>Keşfet</span></a></li>
+            <li><a href="notifications.html"><i class="fas fa-bell"></i><span>Bildirimler</span></a></li>
+            <li><a href="profile.html"><i class="fas fa-user"></i><span>Profil</span></a></li>
+            <li><a href="settings.html"><i class="fas fa-cog"></i><span>Ayarlar</span></a></li>
+        </ul>
+        <button class="create-post-btn btn-gradient" onclick="window.location.href='feed.html'"><i class="fas fa-plus-circle"></i><span>Gönderi Oluştur</span></button>
+        <div class="sidebar-footer">
+            <div class="current-user">
+                <img src="https://ui-avatars.com/api/?name=User&background=6366f1&color=fff&size=36" alt="Avatar" class="user-avatar-sm">
+                <div class="current-user-info"><span class="current-username">Kullanıcı</span><span class="current-handle">@kullanici</span></div>
+                <button class="logout-btn" onclick="if(confirm('Çıkış yap?')){localStorage.clear();window.location.href='../index.html'}"><i class="fas fa-sign-out-alt"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="main-content">
+        <div class="explore-container">
+            <div class="explore-header">
+                <h1>Keşfet</h1>
+                <div class="search-container">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-input" placeholder="Nexus'ta ara...">
+                </div>
+            </div>
+
+            <h3 style="margin-bottom:12px">Popüler Etiketler</h3>
+            <div class="trending-tags">
+                <div class="tag-pill">#YapayZeka <span class="tag-count">12.4B</span></div>
+                <div class="tag-pill">#WebDevelopment <span class="tag-count">8.1B</span></div>
+                <div class="tag-pill">#Gaming <span class="tag-count">5.2B</span></div>
+                <div class="tag-pill">#Music <span class="tag-count">3.7B</span></div>
+                <div class="tag-pill">#Design <span class="tag-count">2.9B</span></div>
+                <div class="tag-pill">#Startup <span class="tag-count">1.8B</span></div>
+                <div class="tag-pill">#Tech <span class="tag-count">15.3B</span></div>
+                <div class="tag-pill">#OpenSource <span class="tag-count">890M</span></div>
+            </div>
+
+            <div class="explore-tabs">
+                <button class="explore-tab active" onclick="switchTab('trending', this)">Trend</button>
+                <button class="explore-tab" onclick="switchTab('latest', this)">En Yeni</button>
+                <button class="explore-tab" onclick="switchTab('users', this)">Kullanıcılar</button>
+            </div>
+
+            <div id="trendingTab" class="explore-grid">
+                <div class="explore-card" onclick="alert('Gönderi detayı (Demo)')">
+                    <img src="https://picsum.photos/400/250?random=10" alt="Post" class="explore-card-image">
+                    <div class="explore-card-body">
+                        <div class="explore-card-title">Yapay Zeka ile Görüntü İşleme</div>
+                        <div class="explore-card-subtitle">@techmaster · 2 saat önce</div>
+                        <div class="explore-card-stats"><span><i class="fas fa-heart"></i> 2.4K</span><span><i class="fas fa-comment"></i> 345</span></div>
+                    </div>
+                </div>
+                <div class="explore-card" onclick="alert('Gönderi detayı (Demo)')">
+                    <img src="https://picsum.photos/400/250?random=11" alt="Post" class="explore-card-image">
+                    <div class="explore-card-body">
+                        <div class="explore-card-title">2024 Web Trendleri</div>
+                        <div class="explore-card-subtitle">@webdev · 5 saat önce</div>
+                        <div class="explore-card-stats"><span><i class="fas fa-heart"></i> 1.8K</span><span><i class="fas fa-comment"></i> 256</span></div>
+                    </div>
+                </div>
+                <div class="explore-card" onclick="alert('Gönderi detayı (Demo)')">
+                    <img src="https://picsum.photos/400/250?random=12" alt="Post" class="explore-card-image">
+                    <div class="explore-card-body">
+                        <div class="explore-card-title">Oyun Dünyasında Bu Hafta</div>
+                        <div class="explore-card-subtitle">@gamerpro · 8 saat önce</div>
+                        <div class="explore-card-stats"><span><i class="fas fa-heart"></i> 3.2K</span><span><i class="fas fa-comment"></i> 567</span></div>
+                    </div>
+                </div>
+                <div class="explore-card" onclick="alert('Gönderi detayı (Demo)')">
+                    <img src="https://picsum.photos/400/250?random=13" alt="Post" class="explore-card-image">
+                    <div class="explore-card-body">
+                        <div class="explore-card-title">Minimalist Tasarım İpuçları</div>
+                        <div class="explore-card-subtitle">@designer · 12 saat önce</div>
+                        <div class="explore-card-stats"><span><i class="fas fa-heart"></i> 5.6K</span><span><i class="fas fa-comment"></i> 890</span></div>
+                    </div>
+                </div>
+                <div class="explore-card" onclick="alert('Gönderi detayı (Demo)')">
+                    <img src="https://picsum.photos/400/250?random=14" alt="Post" class="explore-card-image">
+                    <div class="explore-card-body">
+                        <div class="explore-card-title">Startup Kurulum Rehberi</div>
+                        <div class="explore-card-subtitle">@entrepreneur · 1 gün önce</div>
+                        <div class="explore-card-stats"><span><i class="fas fa-heart"></i> 7.1K</span><span><i class="fas fa-comment"></i> 1.2K</span></div>
+                    </div>
+                </div>
+                <div class="explore-card" onclick="alert('Gönderi detayı (Demo)')">
+                    <img src="https://picsum.photos/400/250?random=15" alt="Post" class="explore-card-image">
+                    <div class="explore-card-body">
+                        <div class="explore-card-title">Müzik Prodüksiyon Teknikleri</div>
+                        <div class="explore-card-subtitle">@musicpro · 2 gün önce</div>
+                        <div class="explore-card-stats"><span><i class="fas fa-heart"></i> 4.3K</span><span><i class="fas fa-comment"></i> 678</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="latestTab" class="explore-grid" style="display:none">
+                <div class="explore-card">
+                    <div class="explore-card-body">
+                        <div class="explore-card-title">Yeni proje başlangıcı! 🚀</div>
+                        <div class="explore-card-subtitle">@newuser · Az önce</div>
+                        <div class="explore-card-stats"><span><i class="fas fa-heart"></i> 12</span><span><i class="fas fa-comment"></i> 3</span></div>
+                    </div>
+                </div>
+                <div class="explore-card">
+                    <img src="https://picsum.photos/400/250?random=new1" alt="Post" class="explore-card-image">
+                    <div class="explore-card-body">
+                        <div class="explore-card-title">Bugün hava çok güzel ☀️</div>
+                        <div class="explore-card-subtitle">@dailyuser · 5 dakika önce</div>
+                        <div class="explore-card-stats"><span><i class="fas fa-heart"></i> 45</span><span><i class="fas fa-comment"></i> 8</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="usersTab" class="popular-users" style="display:none">
+                <div class="popular-user-card">
+                    <img src="https://ui-avatars.com/api/?name=Tech+Guru&background=6366f1&color=fff&size=56" alt="Avatar" class="popular-user-avatar">
+                    <div class="popular-user-info">
+                        <div class="popular-user-name">Tech Guru <i class="fas fa-check-circle" style="color:#3b82f6"></i></div>
+                        <div class="popular-user-bio">Teknoloji yazarı ve eğitmen</div>
+                        <div class="popular-user-stats"><span>12.4K takipçi</span><span>2.3K gönderi</span></div>
+                    </div>
+                    <button class="btn-outline btn-sm follow-btn">Takip Et</button>
+                </div>
+                <div class="popular-user-card">
+                    <img src="https://ui-avatars.com/api/?name=Code+Master&background=8b5cf6&color=fff&size=56" alt="Avatar" class="popular-user-avatar">
+                    <div class="popular-user-info">
+                        <div class="popular-user-name">Code Master <i class="fas fa-check-circle" style="color:#3b82f6"></i></div>
+                        <div class="popular-user-bio">Full-Stack Developer | Open Source</div>
+                        <div class="popular-user-stats"><span>8.9K takipçi</span><span>1.5K gönderi</span></div>
+                    </div>
+                    <button class="btn-outline btn-sm follow-btn">Takip Et</button>
+                </div>
+                <div class="popular-user-card">
+                    <img src="https://ui-avatars.com/api/?name=Design+Pro&background=ec4899&color=fff&size=56" alt="Avatar" class="popular-user-avatar">
+                    <div class="popular-user-info">
+                        <div class="popular-user-name">Design Pro</div>
+                        <div class="popular-user-bio">UI/UX Designer | Figma Expert</div>
+                        <div class="popular-user-stats"><span>15.2K takipçi</span><span>3.1K gönderi</span></div>
+                    </div>
+                    <button class="btn-gradient btn-sm follow-btn">Takip Et</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <aside class="right-sidebar">
+        <div class="card glass-card">
+            <h3 class="card-title">🔥 Şu An Trend</h3>
+            <div class="trend-item"><span class="trend-category">Teknoloji</span><h4>#YapayZekaDevrimi</h4><span class="trend-count">45.2K gönderi</span></div>
+            <div class="trend-item"><span class="trend-category">Yazılım</span><h4>#CleanCode</h4><span class="trend-count">23.8K gönderi</span></div>
+            <div class="trend-item"><span class="trend-category">Tasarım</span><h4>#MinimalistDesign</h4><span class="trend-count">18.5K gönderi</span></div>
+        </div>
+    </aside>
+
+    <script>
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+            document.getElementById('sidebar').classList.toggle('active');
+            document.getElementById('sidebarOverlay').classList.toggle('active');
+        });
+        document.getElementById('sidebarOverlay').addEventListener('click', () => {
+            document.getElementById('sidebar').classList.remove('active');
+            document.getElementById('sidebarOverlay').classList.remove('active');
+        });
+
+        function switchTab(tab, btn) {
+            document.querySelectorAll('.explore-tab').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById('trendingTab').style.display = tab === 'trending' ? 'grid' : 'none';
+            document.getElementById('latestTab').style.display = tab === 'latest' ? 'grid' : 'none';
+            document.getElementById('usersTab').style.display = tab === 'users' ? 'grid' : 'none';
+        }
+
+        document.querySelectorAll('.follow-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                this.textContent = this.textContent.trim() === 'Takip Et' ? 'Takip Ediliyor' : 'Takip Et';
+            });
+        });
+
+        const user = JSON.parse(localStorage.getItem('currentUser'));
+        if (user) {
+            document.querySelector('.current-username').textContent = user.fullName || user.username;
+            document.querySelector('.current-handle').textContent = '@' + (user.username || 'kullanici');
+        }
+    </script>
+</body>
+</html>
